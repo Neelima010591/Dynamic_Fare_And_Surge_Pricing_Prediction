@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Fare & Surge Pricing Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 450px;
+            box-shadow: 0px 0px 10px gray;
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button{
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+        h2{
+            color: green;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Dynamic Fare & Surge Pricing Prediction</h1>
+
+        <form action="/predict" method="POST">
+
+            <input type="number" name="passenger_count" placeholder="Passenger Count" required>
+
+            <input type="number" step="0.01" name="trip_distance" placeholder="Trip Distance" required>
+
+            <input type="number" name="pickup_hour" placeholder="Pickup Hour (0-23)" required>
+
+            <input type="number" name="pickup_weekday" placeholder="Pickup Weekday (0-6)" required>
+
+            <input type="number" step="0.01" name="trip_duration" placeholder="Trip Duration" required>
+
+            <input type="number" name="payment_type" placeholder="Payment Type" required>
+
+            <input type="number" name="store_and_fwd_flag" placeholder="Store And Forward Flag (0 or 1)" required>
+
+            <input type="number" name="is_weekend" placeholder="Is Weekend (0 or 1)" required>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        <h2>
+            {{ prediction_text }}
+        </h2>
+
+    </div>
+
+</body>
+
+</html>
